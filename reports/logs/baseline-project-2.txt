@@ -1,0 +1,11 @@
+[OK  ] POST   /api/checkout                          -> 200 (esperado 200) checkout sucesso (novo usuario) | {"msg":"Sucesso","enrollment_id":2}
+[OK  ] POST   /api/checkout                          -> 200 (esperado 200) checkout usuario existente | {"msg":"Sucesso","enrollment_id":3}
+[OK  ] POST   /api/checkout                          -> 400 (esperado 400) checkout pagamento recusado | Pagamento recusado
+[OK  ] POST   /api/checkout                          -> 400 (esperado 400) checkout campos faltando | Bad Request
+[OK  ] POST   /api/checkout                          -> 404 (esperado 404) checkout curso inexistente | Curso não encontrado
+[OK  ] GET    /api/admin/financial-report            -> 200 (esperado 200) relatorio financeiro | [{"course":"Clean Architecture","revenue":997,"students":[{"student":"Leonan","paid":997}]
+[OK  ] relatorio tem 2 cursos com course/revenue/students
+[OK  ] DELETE /api/users/1                           -> 200 (esperado 200) deletar usuario | Usuário deletado, mas as matrículas e pagamentos ficaram sujos no banco.
+[OK  ] GET    /api/admin/financial-report            -> 200 (esperado 200) relatorio apos delete | [{"course":"Clean Architecture","revenue":997,"students":[{"student":"Unknown","paid":997}
+
+RESULTADO: 9/9 verificações passaram

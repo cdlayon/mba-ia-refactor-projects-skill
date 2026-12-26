@@ -1,0 +1,2 @@
+﻿Servidor no ar (pid 27048) - porta 5000
+

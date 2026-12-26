@@ -1,0 +1,2 @@
+﻿Servidor no ar (pid 25368) - porta 5000
+

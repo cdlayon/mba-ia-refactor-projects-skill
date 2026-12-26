@@ -1,0 +1,41 @@
+Servidor no ar (pid 34708) - porta 5000
+[OK  ] GET    /                                      -> 200 (esperado 200) raiz | {"endpoints":{"health":"/health","login":"/login","pedidos":"/pedidos","produtos":"/produt
+[OK  ] GET    /health                                -> 200 (esperado 200) health | {"counts":{"pedidos":0,"produtos":10,"usuarios":3},"database":"connected","status":"ok","v
+[OK  ] GET    /produtos                              -> 200 (esperado 200) listar produtos | {"dados":[{"ativo":1,"categoria":"informatica","criado_em":"2026-12-26 11:04:42","descrica
+[OK  ] GET    /produtos/1                            -> 200 (esperado 200) produto por id | {"dados":{"ativo":1,"categoria":"informatica","criado_em":"2026-12-26 11:04:42","descricao
+[OK  ] GET    /produtos/9999                         -> 404 (esperado 404) produto inexistente | {"erro":"Produto n\u00e3o encontrado","sucesso":false} 
+[OK  ] GET    /produtos/busca?q=mouse&preco_max=500  -> 200 (esperado 200) busca | {"dados":[{"ativo":1,"categoria":"informatica","criado_em":"2026-12-26 11:04:42","descrica
+[OK  ] POST   /produtos                              -> 201 (esperado 201) criar produto | {"dados":{"id":11},"mensagem":"Produto criado","sucesso":true} 
+[OK  ] POST   /produtos                              -> 400 (esperado 400) criar produto invalido | {"erro":"Pre\u00e7o \u00e9 obrigat\u00f3rio"} 
+[OK  ] PUT    /produtos/11                           -> 200 (esperado 200) atualizar produto | {"mensagem":"Produto atualizado","sucesso":true} 
+[OK  ] DELETE /produtos/11                           -> 200 (esperado 200) deletar produto | {"mensagem":"Produto deletado","sucesso":true} 
+[OK  ] DELETE /produtos/9999                         -> 404 (esperado 404) deletar inexistente | {"erro":"Produto n\u00e3o encontrado","sucesso":false} 
+[OK  ] GET    /usuarios                              -> 200 (esperado 200) listar usuarios | {"dados":[{"criado_em":"2026-12-26 11:04:43","email":"admin@loja.com","id":1,"nome":"Admin
+[OK  ] GET    /usuarios/1                            -> 200 (esperado 200) usuario por id | {"dados":{"criado_em":"2026-12-26 11:04:43","email":"admin@loja.com","id":1,"nome":"Admin"
+[OK  ] GET    /usuarios/9999                         -> 404 (esperado 404) usuario inexistente | {"erro":"Usu\u00e1rio n\u00e3o encontrado"} 
+[OK  ] POST   /usuarios                              -> 201 (esperado 201) criar usuario | {"dados":{"id":4},"sucesso":true} 
+[OK  ] POST   /usuarios                              -> 400 (esperado 400) criar usuario invalido | {"erro":"Nome, email e senha s\u00e3o obrigat\u00f3rios"} 
+[OK  ] POST   /login                                 -> 200 (esperado 200) login ok | {"dados":{"email":"joao@email.com","id":2,"nome":"Jo\u00e3o Silva","tipo":"cliente"},"mens
+[OK  ] POST   /login                                 -> 401 (esperado 401) login errado | {"erro":"Email ou senha inv\u00e1lidos","sucesso":false} 
+[OK  ] POST   /login                                 -> 401 (esperado 401) SQLi no login bloqueado | {"erro":"Email ou senha inv\u00e1lidos","sucesso":false} 
+[OK  ] POST   /pedidos                               -> 201 (esperado 201) criar pedido | {"dados":{"pedido_id":1,"total":6179.79},"mensagem":"Pedido criado com sucesso","sucesso":
+[OK  ] POST   /pedidos                               -> 400 (esperado 400) pedido sem itens | {"erro":"Pedido deve ter pelo menos 1 item"} 
+[OK  ] POST   /pedidos                               -> 400 (esperado 400) pedido estoque insuficiente | {"erro":"Estoque insuficiente para Notebook Gamer","sucesso":false} 
+[OK  ] GET    /pedidos                               -> 200 (esperado 200) listar pedidos | {"dados":[{"criado_em":"2026-12-26 11:04:45","id":1,"itens":[{"preco_unitario":5999.99,"pr
+[OK  ] GET    /pedidos/usuario/2                     -> 200 (esperado 200) pedidos do usuario | {"dados":[{"criado_em":"2026-12-26 11:04:45","id":1,"itens":[{"preco_unitario":5999.99,"pr
+[OK  ] PUT    /pedidos/1/status                      -> 200 (esperado 200) atualizar status | {"mensagem":"Status atualizado","sucesso":true} 
+[OK  ] PUT    /pedidos/1/status                      -> 400 (esperado 400) status invalido | {"erro":"Status inv\u00e1lido"} 
+[OK  ] GET    /relatorios/vendas                     -> 200 (esperado 200) relatorio vendas | {"dados":{"desconto_aplicavel":308.99,"faturamento_bruto":6179.79,"faturamento_liquido":58
+[OK  ] GET    /health                                -> 200 (esperado 200) health sem segredos | {"counts":{"pedidos":1,"produtos":10,"usuarios":4},"database":"connected","status":"ok","v
+[OK  ] health nao expoe secret_key/debug
+[OK  ] POST   /admin/query                           -> 404 (esperado 404) /admin/query removido | {"erro":"The requested URL was not found on the server. If you entered the URL manually pl
+[OK  ] POST   /admin/reset-db                        -> 403 (esperado 403) reset-db sem token negado | {"erro":"Acesso negado"} 
+[OK  ] POST   /admin/reset-db                        -> 200 (esperado 200) reset-db com token | {"mensagem":"Banco de dados resetado","sucesso":true} 
+
+RESULTADO: 32/32 verificações passaram
+--- stderr do servidor (ultimas linhas) ---
+2026-12-26 08:04:45,351 INFO werkzeug: 127.0.0.1 - - [26/Dec/2026 08:04:45] "GET /health HTTP/1.1" 200 -
+2026-12-26 08:04:45,357 INFO werkzeug: 127.0.0.1 - - [26/Dec/2026 08:04:45] "POST /admin/query HTTP/1.1" 404 -
+2026-12-26 08:04:45,379 INFO werkzeug: 127.0.0.1 - - [26/Dec/2026 08:04:45] "POST /admin/reset-db HTTP/1.1" 403 -
+2026-12-26 08:04:45,404 WARNING src.controllers.sistema_controller: Banco de dados resetado via /admin/reset-db
+2026-12-26 08:04:45,406 INFO werkzeug: 127.0.0.1 - - [26/Dec/2026 08:04:45] "POST /admin/reset-db HTTP/1.1" 200 -
